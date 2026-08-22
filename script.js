@@ -5,7 +5,6 @@ const rows = 6;
 const columns = 7;
 
 let currentPlayer = 0;
-let currentColumn;
 
 for (let i = 0; i < rows; i++) {
   for (let j = 0; j < columns; j++) {
@@ -25,6 +24,15 @@ for (let i = 0; i < rows; i++) {
 const pieces = document.querySelectorAll(".piece");
 pieces.forEach((piece) => {
   piece.addEventListener("click", () => {
-    currentColumn = piece.classList[1].match(/\d+/g)[0];
+    const currentColumn = Number(piece.classList[1].match(/\d+/g)[0]);
+    for (i = rows - 1; i >= 0; i--) {
+      if (!gameBoardArray[i][currentColumn]) {
+        gameBoardArray[i][currentColumn] = currentPlayer === 0 ? "X" : "O";
+        currentPlayer = currentPlayer === 0 ? 1 : 0;
+        pieces[i * columns + currentColumn].textContent =
+          currentPlayer === 0 ? "X" : "O";
+        return;
+      }
+    }
   });
 });
