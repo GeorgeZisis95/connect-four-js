@@ -10,7 +10,7 @@ for (let i = 0; i < 6; i++) {
   for (let j = 0; j < 7; j++) {
     const boardPiece = document.createElement("div");
     boardPiece.classList.add("piece", `index-${i}`);
-    boardPiece.textContent = `Row: ${i + 1} Col: ${j + 1}`;
+    boardPiece.textContent = `Row: ${i} Col: ${j}`;
     gameBoard.appendChild(boardPiece);
   }
 }
