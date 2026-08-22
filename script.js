@@ -1,30 +1,30 @@
-// Create the board: dimensions 6x7
-
-// Create one piece of the board. It's going to be an empty div.
-
-// I need to put it somewhere in the html. I will create a section for the board.
-
 const gameBoard = document.getElementById("game-board");
 
-for (let i = 0; i < 6; i++) {
-  for (let j = 0; j < 7; j++) {
+let gameBoardArray = [];
+const rows = 6;
+const columns = 7;
+
+let currentPlayer = 0;
+let currentColumn;
+
+for (let i = 0; i < rows; i++) {
+  for (let j = 0; j < columns; j++) {
     const boardPiece = document.createElement("div");
-    boardPiece.classList.add("piece", `column-${j}`);
+    boardPiece.classList.add("piece", `column:${j}`, `row:${i}`);
     gameBoard.appendChild(boardPiece);
   }
 }
 
-// I want the player to click on a box
-// console.log(boardPiece);this won't work because of closure
-// I have to choose the elements
-let currentPlayer = 0;
+for (let i = 0; i < rows; i++) {
+  gameBoardArray[i] = [];
+  for (let j = 0; j < columns; j++) {
+    gameBoardArray[i][j] = "";
+  }
+}
 
 const pieces = document.querySelectorAll(".piece");
 pieces.forEach((piece) => {
   piece.addEventListener("click", () => {
-    if (piece.textContent === "") {
-      piece.textContent = currentPlayer === 0 ? "X" : "O";
-      currentPlayer = currentPlayer === 0 ? 1 : 0;
-    }
+    currentColumn = piece.classList[1].match(/\d+/g)[0];
   });
 });
