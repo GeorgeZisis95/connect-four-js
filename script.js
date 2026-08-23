@@ -10,7 +10,8 @@ const columns = 7;
 for (let i = 0; i < rows; i++) {
   for (let j = 0; j < columns; j++) {
     const boardPiece = document.createElement("div");
-    boardPiece.classList.add("piece", `column:${j}`);
+    boardPiece.classList.add("piece");
+    boardPiece.dataset.column = j;
     gameBoard.appendChild(boardPiece);
   }
 }
@@ -25,7 +26,7 @@ newGameButton.addEventListener("click", initialize);
 pieces.forEach((piece) => {
   piece.addEventListener("click", () => {
     if (playing === true) {
-      const currentColumn = Number(piece.classList[1].match(/\d+/g)[0]);
+      const currentColumn = Number(piece.dataset.column);
       for (let i = rows - 1; i >= 0; i--) {
         if (gameBoardArray[i][currentColumn] === "") {
           gameBoardArray[i][currentColumn] = currentPlayer === 0 ? "X" : "O";
