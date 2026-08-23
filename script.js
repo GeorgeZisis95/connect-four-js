@@ -31,8 +31,18 @@ pieces.forEach((piece) => {
         if (board[i][currentColumn] === "") {
           board[i][currentColumn] = player;
           pieces[i * columns + currentColumn].textContent = player;
+
+          if (checkWinner()) {
+            playing = false;
+            winner.textContent = `Player ${player} wins!`;
+          }
+
+          if (board[0].every((cell) => cell !== "")) {
+            playing = false;
+            winner.textContent = "Game ended in a draw!";
+          }
+
           player = player === "X" ? "O" : "X";
-          checkWinner();
           return;
         }
       }
@@ -41,16 +51,10 @@ pieces.forEach((piece) => {
 });
 
 function initialize() {
-  board = [];
   player = "X";
   playing = true;
 
-  for (let i = 0; i < rows; i++) {
-    board[i] = [];
-    for (let j = 0; j < columns; j++) {
-      board[i][j] = "";
-    }
-  }
+  board = Array.from({ length: rows }, () => Array(columns).fill(""));
 
   pieces.forEach((piece) => (piece.textContent = ""));
   winner.textContent = "";
@@ -65,8 +69,7 @@ function checkWinner() {
           board[r][c + 1] === board[r][c + 2] &&
           board[r][c + 2] === board[r][c + 3]
         ) {
-          setWinner(r, c);
-          return;
+          return true;
         }
       }
     }
@@ -79,8 +82,7 @@ function checkWinner() {
           board[r + 1][c] === board[r + 2][c] &&
           board[r + 2][c] === board[r + 3][c]
         ) {
-          setWinner(r, c);
-          return;
+          return true;
         }
       }
     }
@@ -93,8 +95,7 @@ function checkWinner() {
           board[r + 1][c + 1] === board[r + 2][c + 2] &&
           board[r + 2][c + 2] === board[r + 3][c + 3]
         ) {
-          setWinner(r, c);
-          return;
+          return true;
         }
       }
     }
@@ -107,19 +108,9 @@ function checkWinner() {
           board[r - 1][c + 1] === board[r - 2][c + 2] &&
           board[r - 2][c + 2] === board[r - 3][c + 3]
         ) {
-          setWinner(r, c);
-          return;
+          return true;
         }
       }
     }
   }
-}
-
-function setWinner(r, c) {
-  if (board[r][c] === "X") {
-    winner.textContent = "Player X Wins";
-  } else {
-    winner.textContent = "Player O Wins";
-  }
-  playing = false;
 }
