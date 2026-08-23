@@ -17,7 +17,7 @@ for (let i = 0; i < rows; i++) {
 }
 const pieces = document.querySelectorAll(".piece");
 
-let gameBoardArray, currentPlayer, playing;
+let board, player, playing;
 
 initialize();
 
@@ -25,15 +25,14 @@ newGameButton.addEventListener("click", initialize);
 
 pieces.forEach((piece) => {
   piece.addEventListener("click", () => {
-    if (playing === true) {
+    if (playing) {
       const currentColumn = Number(piece.dataset.column);
       for (let i = rows - 1; i >= 0; i--) {
-        if (gameBoardArray[i][currentColumn] === "") {
-          gameBoardArray[i][currentColumn] = currentPlayer === 0 ? "X" : "O";
-          pieces[i * columns + currentColumn].textContent =
-            currentPlayer === 0 ? "X" : "O";
-          currentPlayer = currentPlayer === 0 ? 1 : 0;
-          checkWinner(gameBoardArray);
+        if (board[i][currentColumn] === "") {
+          board[i][currentColumn] = player;
+          pieces[i * columns + currentColumn].textContent = player;
+          player = player === "X" ? "O" : "X";
+          checkWinner();
           return;
         }
       }
@@ -42,14 +41,14 @@ pieces.forEach((piece) => {
 });
 
 function initialize() {
-  gameBoardArray = [];
-  currentPlayer = 0;
+  board = [];
+  player = "X";
   playing = true;
 
   for (let i = 0; i < rows; i++) {
-    gameBoardArray[i] = [];
+    board[i] = [];
     for (let j = 0; j < columns; j++) {
-      gameBoardArray[i][j] = "";
+      board[i][j] = "";
     }
   }
 
@@ -57,7 +56,7 @@ function initialize() {
   winner.textContent = "";
 }
 
-function checkWinner(board) {
+function checkWinner() {
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < columns - 3; c++) {
       if (board[r][c] !== "") {
@@ -66,7 +65,7 @@ function checkWinner(board) {
           board[r][c + 1] === board[r][c + 2] &&
           board[r][c + 2] === board[r][c + 3]
         ) {
-          setWinner(board, r, c);
+          setWinner(r, c);
           return;
         }
       }
@@ -80,7 +79,7 @@ function checkWinner(board) {
           board[r + 1][c] === board[r + 2][c] &&
           board[r + 2][c] === board[r + 3][c]
         ) {
-          setWinner(board, r, c);
+          setWinner(r, c);
           return;
         }
       }
@@ -94,7 +93,7 @@ function checkWinner(board) {
           board[r + 1][c + 1] === board[r + 2][c + 2] &&
           board[r + 2][c + 2] === board[r + 3][c + 3]
         ) {
-          setWinner(board, r, c);
+          setWinner(r, c);
           return;
         }
       }
@@ -108,7 +107,7 @@ function checkWinner(board) {
           board[r - 1][c + 1] === board[r - 2][c + 2] &&
           board[r - 2][c + 2] === board[r - 3][c + 3]
         ) {
-          setWinner(board, r, c);
+          setWinner(r, c);
           return;
         }
       }
@@ -116,7 +115,7 @@ function checkWinner(board) {
   }
 }
 
-function setWinner(board, r, c) {
+function setWinner(r, c) {
   if (board[r][c] === "X") {
     winner.textContent = "Player X Wins";
   } else {
