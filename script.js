@@ -35,11 +35,13 @@ pieces.forEach((piece) => {
           if (checkWinner()) {
             playing = false;
             winner.textContent = `Player ${player} wins!`;
+            return;
           }
 
           if (board[0].every((cell) => cell !== "")) {
             playing = false;
             winner.textContent = "Game ended in a draw!";
+            return;
           }
 
           player = player === "X" ? "O" : "X";
